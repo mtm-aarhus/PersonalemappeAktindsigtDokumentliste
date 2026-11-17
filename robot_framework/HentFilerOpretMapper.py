@@ -115,6 +115,7 @@ def HentFilerOpretMapper(caseid, PersonaleSagsID: str, SagsID: str, MappeNavn, G
             for item in dokumentliste_rows:
                 # Extract and prepare data
                 DokumentURL = GOAPI_URL + quote(item.get("FileRef", ""), safe="/")
+                LinkTilDokument = re.sub(r"^(https?://)ad\.", r"\1", DokumentURL, count=1)
                 AktID = item.get("CaseRecordNumber", "").replace(".", "")
                 DokumentDato = str(item.get("Dato"))
                 Dokumenttitel = item.get("Title", "")
@@ -146,7 +147,7 @@ def HentFilerOpretMapper(caseid, PersonaleSagsID: str, SagsID: str, MappeNavn, G
                         "Dokumentdato": DokumentDato,
                         "Bilag": BilagChild,
                         "Bilag til Dok ID": Bilag,
-                        "Link til dokument": DokumentURL,
+                        "Link til dokument": LinkTilDokument,
                         "Omfattet af ansøgningen? (Ja/Nej)": "Ja",
                         "Gives der aktindsigt i dokumentet? (Ja/Nej/Delvis)": "Nej",
                         "Begrundelse hvis nej eller delvis": "Tavshedsbelagte oplysninger - om private forhold"
@@ -160,7 +161,7 @@ def HentFilerOpretMapper(caseid, PersonaleSagsID: str, SagsID: str, MappeNavn, G
                         "Dokumentdato": DokumentDato,
                         "Bilag": BilagChild,
                         "Bilag til Dok ID": Bilag,
-                        "Link til dokument": DokumentURL,
+                        "Link til dokument": LinkTilDokument,
                         "Omfattet af ansøgningen? (Ja/Nej)": "Ja",
                         "Gives der aktindsigt i dokumentet? (Ja/Nej/Delvis)": "",
                         "Begrundelse hvis nej eller delvis": ""
